@@ -1,0 +1,32 @@
+# Demo session for the default offering (CS201-F26, capacity 2, prerequisite CS101).
+# Run:  java -jar target/course-waitlist-1.0.0.jar < demo/demo-script.txt
+learner L1 CS101
+learner L2 CS101
+learner L3 CS101
+learner L4 CS101
+learner NOPRE MATH100
+
+# AC1: seats available
+enroll L1
+enroll L2
+# AC2: full -> waitlist, duplicates create nothing
+enroll L3
+enroll L4
+enroll L3
+enroll L1
+# AC4: missing prerequisite is rejected, not waitlisted
+enroll NOPRE
+show
+
+# AC4: L3 loses the prerequisite while waiting -> skipped and removed when they reach the front
+learner L3
+# AC3: drop promotes the earliest eligible learner (L4)
+drop L1
+show
+
+# AC5: repeated drop, unknown learner, missing id
+drop L1
+drop GHOST
+drop
+show
+quit
